@@ -3,6 +3,7 @@ import { addDevContainer } from './core/devcontainer';
 import { addEditorConfig } from './core/editor-config';
 import { addEslintConfig } from './core/eslint-config';
 import { createSharedTypeScriptProjectDefaults, sharedAuthor } from './core/shared-project-defaults';
+import { replacePullRequestTargetTriggers } from './core/workflow-triggers';
 
 /**
  * Options for {@link ProjenTypeScriptProject}.
@@ -28,6 +29,9 @@ export interface ProjenTypeScriptProjectOptions extends Partial<
 /**
  * A projen project type for TypeScript packages with shared defaults
  * such as author, Node versions, GitHub app credentials, EditorConfig, ESLint, and a Dev Container.
+ *
+ * `auto-approve` and `pull-request-lint` trigger on `pull_request`.
+ * GitHub Actions blocks `pull_request_target` on public repositories by default.
  */
 export class ProjenTypeScriptProject extends typescript.TypeScriptProject {
 
@@ -51,5 +55,6 @@ export class ProjenTypeScriptProject extends typescript.TypeScriptProject {
     addEditorConfig(this);
     addEslintConfig(this);
     addDevContainer(this);
+    replacePullRequestTargetTriggers(this);
   }
 }

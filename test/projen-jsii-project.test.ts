@@ -3,6 +3,7 @@ import * as os from 'os';
 import * as path from 'path';
 import { Testing } from 'projen';
 import { ProjenJsiiProject } from '../src';
+import { expectPullRequestWorkflowTriggers } from './expect-workflow-triggers';
 
 const createOutdir = () => fs.mkdtempSync(path.join(os.tmpdir(), 'projen-jsii-project-'));
 
@@ -61,6 +62,7 @@ describe('ProjenJsiiProject', () => {
     });
     expect(snapshot['.devcontainer.json']).toBeUndefined();
     expect(snapshot['.npmignore']).toContain('/.devcontainer');
+    expectPullRequestWorkflowTriggers(snapshot);
   });
 
   test('names the devcontainer from a scoped package', () => {
@@ -87,5 +89,38 @@ describe('ProjenJsiiProject', () => {
     const snapshot = Testing.synth(project);
 
     expect(snapshot['package.json'].author.name).toBe('override-author');
+  });
+
+  test('synthesizes when auto-approve is disabled', () => {
+    const project = new ProjenJsiiProject({
+      name: 'test-jsii-project',
+      repositoryUrl: 'https://github.com/example/test-jsii-project.git',
+      autoApproveUpgrades: false,
+      autoApproveOptions: undefined,
+      outdir: createOutdir(),
+    });
+
+    const snapshot = Testing.synth(project);
+    const pullRequestLint = String(snapshot['.github/workflows/pull-request-lint.yml']);
+
+    expect(snapshot['.github/workflows/auto-approve.yml']).toBeUndefined();
+    expect(pullRequestLint).toContain('  pull_request:');
+    expect(pullRequestLint).toContain('      - edited');
+    expect(pullRequestLint).not.toMatch(/^ {2}pull_request_target:/m);
+    expect(pullRequestLint).toContain('merge_group: {}');
+  });
+
+  test('synthesizes when GitHub is disabled', () => {
+    const project = new ProjenJsiiProject({
+      name: 'test-jsii-project',
+      repositoryUrl: 'https://github.com/example/test-jsii-project.git',
+      github: false,
+      outdir: createOutdir(),
+    });
+
+    const snapshot = Testing.synth(project);
+
+    expect(snapshot['.github/workflows/auto-approve.yml']).toBeUndefined();
+    expect(snapshot['.github/workflows/pull-request-lint.yml']).toBeUndefined();
   });
 });

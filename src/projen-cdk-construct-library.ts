@@ -8,6 +8,7 @@ import {
   sharedAuthor,
   sharedJsiiVersion,
 } from './core/shared-project-defaults';
+import { replacePullRequestTargetTriggers } from './core/workflow-triggers';
 
 // export const PROJEN_VERSION = "~0.91.1";
 
@@ -41,6 +42,9 @@ export interface ProjenCdkConstructLibraryOptions extends Partial<
 /**
  * A projen project type for AWS CDK construct libraries with shared defaults
  * such as author, Node versions, GitHub app credentials, EditorConfig, ESLint, a Dev Container, and Lambda handler defaults.
+ *
+ * `auto-approve` and `pull-request-lint` trigger on `pull_request`.
+ * GitHub Actions blocks `pull_request_target` on public repositories by default.
  */
 export class ProjenCdkConstructLibrary extends awscdk.AwsCdkConstructLibrary {
 
@@ -78,5 +82,6 @@ export class ProjenCdkConstructLibrary extends awscdk.AwsCdkConstructLibrary {
     addEditorConfig(this);
     addEslintConfig(this);
     addDevContainer(this);
+    replacePullRequestTargetTriggers(this);
   }
 }

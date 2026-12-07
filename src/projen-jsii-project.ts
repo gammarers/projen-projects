@@ -7,6 +7,7 @@ import {
   sharedAuthor,
   sharedJsiiVersion,
 } from './core/shared-project-defaults';
+import { replacePullRequestTargetTriggers } from './core/workflow-triggers';
 
 /**
  * Options for {@link ProjenJsiiProject}.
@@ -33,6 +34,9 @@ export interface ProjenJsiiProjectOptions extends Partial<
 /**
  * A projen project type for multi-language jsii libraries with shared defaults
  * such as author, Node versions, GitHub app credentials, EditorConfig, ESLint, and a Dev Container.
+ *
+ * `auto-approve` and `pull-request-lint` trigger on `pull_request`.
+ * GitHub Actions blocks `pull_request_target` on public repositories by default.
  */
 export class ProjenJsiiProject extends cdk.JsiiProject {
 
@@ -54,5 +58,6 @@ export class ProjenJsiiProject extends cdk.JsiiProject {
     addEditorConfig(this);
     addEslintConfig(this);
     addDevContainer(this);
+    replacePullRequestTargetTriggers(this);
   }
 }

@@ -16,6 +16,7 @@ Opinionated [projen](https://projen.io/) project types for AWS CDK construct lib
 - Shared author, Node (`>= 20`), TypeScript (`6.0.x`), and jsii (`6.0.x`, jsii / CDK libraries) settings
 - GitHub App credentials for workflow authentication
 - Weekly dependency upgrades with auto-approve / auto-merge labels
+- Uses the `pull_request` trigger for `auto-approve` and `pull-request-lint`, because GitHub Actions blocks `pull_request_target` on public repositories
 - Generates a consistent `.editorconfig` and sets ESLint `max-len` to 160
 - Runs Jest with `--silent` so test logs stay quiet, and with `--experimental-vm-modules` so tests can load ESM-only dependencies
 - Enables TypeScript `strict` in the development tsconfig

@@ -3,6 +3,7 @@ import * as os from 'os';
 import * as path from 'path';
 import { Testing, awscdk } from 'projen';
 import { ProjenCdkConstructLibrary } from '../src';
+import { expectPullRequestWorkflowTriggers } from './expect-workflow-triggers';
 
 const createOutdir = () => fs.mkdtempSync(path.join(os.tmpdir(), 'projen-cdk-construct-library-'));
 
@@ -63,6 +64,7 @@ describe('ProjenCdkConstructLibrary', () => {
     expect(snapshot['.devcontainer.json']).toBeUndefined();
     expect(snapshot['.npmignore']).toContain('/.devcontainer');
     expect(Object.keys(snapshot).some((filePath) => filePath.endsWith('-function.ts'))).toBe(false);
+    expectPullRequestWorkflowTriggers(snapshot);
   });
 
   test('bundles a discovered lambda with the shared runtime', () => {
@@ -119,5 +121,40 @@ describe('ProjenCdkConstructLibrary', () => {
     const snapshot = Testing.synth(project);
 
     expect(snapshot['package.json'].author.name).toBe('override-author');
+  });
+
+  test('synthesizes when auto-approve is disabled', () => {
+    const project = new ProjenCdkConstructLibrary({
+      name: 'test-construct',
+      repositoryUrl: 'https://github.com/example/test-construct.git',
+      cdkVersion: '2.170.0',
+      autoApproveUpgrades: false,
+      autoApproveOptions: undefined,
+      outdir: createOutdir(),
+    });
+
+    const snapshot = Testing.synth(project);
+    const pullRequestLint = String(snapshot['.github/workflows/pull-request-lint.yml']);
+
+    expect(snapshot['.github/workflows/auto-approve.yml']).toBeUndefined();
+    expect(pullRequestLint).toContain('  pull_request:');
+    expect(pullRequestLint).toContain('      - edited');
+    expect(pullRequestLint).not.toMatch(/^ {2}pull_request_target:/m);
+    expect(pullRequestLint).toContain('merge_group: {}');
+  });
+
+  test('synthesizes when GitHub is disabled', () => {
+    const project = new ProjenCdkConstructLibrary({
+      name: 'test-construct',
+      repositoryUrl: 'https://github.com/example/test-construct.git',
+      cdkVersion: '2.170.0',
+      github: false,
+      outdir: createOutdir(),
+    });
+
+    const snapshot = Testing.synth(project);
+
+    expect(snapshot['.github/workflows/auto-approve.yml']).toBeUndefined();
+    expect(snapshot['.github/workflows/pull-request-lint.yml']).toBeUndefined();
   });
 });
