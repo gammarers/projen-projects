@@ -64,6 +64,7 @@ export class ProjenCdkConstructLibrary extends awscdk.AwsCdkConstructLibrary {
       jsiiVersion: sharedJsiiVersion,
       lambdaOptions: createSharedLambdaOptions(),
       ...options,
+      // This type writes .devcontainer itself, so projen's Dev Container is not used.
       devContainer: false,
       // release: true,
       // staleOptions: {

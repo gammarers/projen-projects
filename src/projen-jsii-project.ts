@@ -52,6 +52,7 @@ export class ProjenJsiiProject extends cdk.JsiiProject {
       authorAddress: sharedAuthor.email,
       jsiiVersion: sharedJsiiVersion,
       ...options,
+      // This type writes .devcontainer itself, so projen's Dev Container is not used.
       devContainer: false,
     });
 

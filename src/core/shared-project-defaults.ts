@@ -48,11 +48,13 @@ export const sharedJsiiVersion = '6.0.x';
  */
 export const createSharedTypeScriptProjectDefaults = (): Partial<typescript.TypeScriptProjectOptions> => ({
   projenrcTs: true,
-  defaultReleaseBranch: 'main',
+  // Generated projects use npm regardless of the package manager that runs projen.
   packageManager: javascript.NodePackageManager.NPM,
+  // TypeScript stays on the 6.0 line used with jsii 6.0.x.
   typescriptVersion: '6.0.x',
+  // Libraries stay unpublished until a project opts in.
   releaseToNpm: false,
-  npmTrustedPublishing: false,
+  // Scoped packages stay publicly installable.
   npmAccess: javascript.NpmAccess.PUBLIC,
   minNodeVersion: sharedNodeVersions.min,
   workflowNodeVersion: sharedNodeVersions.workflow,
@@ -71,6 +73,7 @@ export const createSharedTypeScriptProjectDefaults = (): Partial<typescript.Type
       },
     }),
   },
+  // Dependency upgrade pull requests are approved without a manual review.
   autoApproveUpgrades: true,
   autoApproveOptions: {
     allowedUsernames: [
