@@ -13,10 +13,10 @@ import {
  * Jsii copies `author` into `authorName` before merging options, so setting
  * `authorName` on a jsii project would override a caller-supplied `author`.
  */
-export const sharedAuthor = {
+export const sharedAuthor = Object.freeze({
   name: 'yicr',
   email: 'yicr@users.noreply.github.com',
-} as const;
+} as const);
 
 /**
  * Maximum line length shared by EditorConfig and ESLint.
@@ -29,11 +29,11 @@ export const sharedMaxLineLength = 160;
  * `workflow` is the GitHub Actions `node-version` (`24.x`).
  * `devcontainer` is the Dev Container Node feature version on that same major line.
  */
-export const sharedNodeVersions = {
+export const sharedNodeVersions = Object.freeze({
   min: '20.0.0',
   workflow: '24.x',
   devcontainer: '24',
-} as const;
+} as const);
 
 /**
  * jsii compiler version range used by jsii and CDK construct library projects.
