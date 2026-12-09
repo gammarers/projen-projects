@@ -49,6 +49,7 @@ export class ProjenTypeScriptProject extends typescript.TypeScriptProject {
       authorEmail: sharedAuthor.email,
       ...rest,
       repository: repositoryUrl,
+      // This type writes .devcontainer itself, so projen's Dev Container is not used.
       devContainer: false,
     });
 

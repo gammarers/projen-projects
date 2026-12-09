@@ -8,18 +8,18 @@ const pullRequestLintWorkflowName = 'pull-request-lint';
  *
  * `pull-request-lint` uses the same list plus `edited`.
  */
-const pullRequestActivityTypes = [
+const pullRequestActivityTypes = Object.freeze([
   'labeled',
   'opened',
   'synchronize',
   'reopened',
   'ready_for_review',
-] as const;
+] as const);
 
-const pullRequestLintActivityTypes = [
+const pullRequestLintActivityTypes = Object.freeze([
   ...pullRequestActivityTypes,
   'edited',
-] as const;
+] as const);
 
 /**
  * Rewrites generated workflow triggers from `pull_request_target` to `pull_request`.

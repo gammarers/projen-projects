@@ -38,11 +38,11 @@ const postCreateCommand = (installCommand: string) => ({
 /**
  * .NET, Python, and Java features used by jsii construct libraries.
  */
-const jsiiLanguageFeatures = {
-  'ghcr.io/devcontainers/features/dotnet:1': {},
-  'ghcr.io/devcontainers/features/python:1': {},
-  'ghcr.io/devcontainers/features/java:1': {},
-};
+const jsiiLanguageFeatures = Object.freeze({
+  'ghcr.io/devcontainers/features/dotnet:1': Object.freeze({}),
+  'ghcr.io/devcontainers/features/python:1': Object.freeze({}),
+  'ghcr.io/devcontainers/features/java:1': Object.freeze({}),
+} as const);
 
 /**
  * Dev Container features for a project.
