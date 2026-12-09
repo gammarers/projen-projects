@@ -1,4 +1,5 @@
 import { awscdk } from 'projen';
+import { addAssetHashSnapshotSerializer } from './core/asset-hash-snapshot';
 import { addDevContainer } from './core/devcontainer';
 import { addEditorConfig } from './core/editor-config';
 import { addEslintConfig } from './core/eslint-config';
@@ -43,6 +44,7 @@ export interface ProjenCdkConstructLibraryOptions extends Partial<
  * A projen project type for AWS CDK construct libraries with shared defaults
  * such as author, Node versions, GitHub app credentials, EditorConfig, ESLint, a Dev Container, and Lambda handler defaults.
  *
+ * Jest snapshots replace Lambda asset zip hashes with `<ASSET_HASH>.zip`.
  * `auto-approve` and `pull-request-lint` trigger on `pull_request`.
  * GitHub Actions blocks `pull_request_target` on public repositories by default.
  */
@@ -82,6 +84,7 @@ export class ProjenCdkConstructLibrary extends awscdk.AwsCdkConstructLibrary {
     addEditorConfig(this);
     addEslintConfig(this);
     addDevContainer(this);
+    addAssetHashSnapshotSerializer(this);
     replacePullRequestTargetTriggers(this);
   }
 }

@@ -44,6 +44,9 @@ describe('ProjenCdkConstructLibrary', () => {
         statements: 100,
       },
     });
+    expect(snapshot['package.json'].jest.snapshotSerializers).toEqual([
+      '@gammarers/projen-projects/lib/core/asset-hash-serializer.js',
+    ]);
     expect(snapshot['test/tsconfig.json'].compilerOptions.strict).toBe(true);
     expect(snapshot['.devcontainer/devcontainer.json'].name).toBe('dev-test-construct');
     expect(snapshot['.devcontainer/devcontainer.json'].features['ghcr.io/devcontainers/features/dotnet:1']).toEqual({});
@@ -156,5 +159,64 @@ describe('ProjenCdkConstructLibrary', () => {
 
     expect(snapshot['.github/workflows/auto-approve.yml']).toBeUndefined();
     expect(snapshot['.github/workflows/pull-request-lint.yml']).toBeUndefined();
+  });
+
+  test('appends the asset hash serializer after existing snapshot serializers', () => {
+    const project = new ProjenCdkConstructLibrary({
+      name: 'test-construct',
+      repositoryUrl: 'https://github.com/example/test-construct.git',
+      cdkVersion: '2.170.0',
+      jestOptions: {
+        jestConfig: {
+          snapshotSerializers: ['<rootDir>/test/local-serializer.js'],
+        },
+      },
+      outdir: createOutdir(),
+    });
+
+    const snapshot = Testing.synth(project);
+
+    expect(snapshot['package.json'].jest.snapshotSerializers).toEqual([
+      '<rootDir>/test/local-serializer.js',
+      '@gammarers/projen-projects/lib/core/asset-hash-serializer.js',
+    ]);
+  });
+
+  test('leaves an existing asset hash serializer in place', () => {
+    const project = new ProjenCdkConstructLibrary({
+      name: 'test-construct',
+      repositoryUrl: 'https://github.com/example/test-construct.git',
+      cdkVersion: '2.170.0',
+      jestOptions: {
+        jestConfig: {
+          snapshotSerializers: [
+            '@gammarers/projen-projects/lib/core/asset-hash-serializer.js',
+            '<rootDir>/test/local-serializer.js',
+          ],
+        },
+      },
+      outdir: createOutdir(),
+    });
+
+    const snapshot = Testing.synth(project);
+
+    expect(snapshot['package.json'].jest.snapshotSerializers).toEqual([
+      '@gammarers/projen-projects/lib/core/asset-hash-serializer.js',
+      '<rootDir>/test/local-serializer.js',
+    ]);
+  });
+
+  test('skips the asset hash serializer when Jest is disabled', () => {
+    const project = new ProjenCdkConstructLibrary({
+      name: 'test-construct',
+      repositoryUrl: 'https://github.com/example/test-construct.git',
+      cdkVersion: '2.170.0',
+      jest: false,
+      outdir: createOutdir(),
+    });
+
+    const snapshot = Testing.synth(project);
+
+    expect(snapshot['package.json'].jest).toBeUndefined();
   });
 });
