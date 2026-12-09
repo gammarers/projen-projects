@@ -3,6 +3,7 @@ import { ProjenTypeScriptProject } from './src';
 
 const project = new ProjenTypeScriptProject({
   name: '@gammarers/projen-projects',
+  description: 'Opinionated projen project types for AWS CDK construct libraries, jsii libraries, and TypeScript packages.',
   repositoryUrl: 'https://github.com/gammarers/projen-projects.git',
   deps: [
     'projen',

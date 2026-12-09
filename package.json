@@ -1,5 +1,6 @@
 {
   "name": "@gammarers/projen-projects",
+  "description": "Opinionated projen project types for AWS CDK construct libraries, jsii libraries, and TypeScript packages.",
   "repository": {
     "type": "git",
     "url": "https://github.com/gammarers/projen-projects.git"
